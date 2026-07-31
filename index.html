@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Método Vive™ | Integración Emocional Consciente con Jesús Heredia</title>
-  <meta name="description" content="Método Vive™ de Jesús Heredia: conferencias corporativas, charlas, talleres comunitarios y reconocimientos oficiales en Integración Emocional Consciente.">
-  <meta name="keywords" content="Método Vive, Jesús Heredia, Integración Emocional Consciente, conferencista, speaker, talleres, conferencias corporativas, Vivir También Se Aprende">
+  <title>Jesús Heredia | Coach, Consultor y Conferencista — Método VIVE™</title>
+  <meta name="description" content="Jesús Heredia, coach, consultor y conferencista. Creador del Método VIVE™ y de la Integración Emocional Consciente™.">
+  <meta name="keywords" content="Jesús Heredia, Método VIVE, Integración Emocional Consciente, coach, consultor, conferencista, Vivir También Se Aprende">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Método Vive™ | Integración Emocional Consciente">
-  <meta property="og:description" content="Conferencias, talleres y experiencias de Integración Emocional Consciente por Jesús Heredia.">
+  <meta property="og:title" content="Jesús Heredia | Coach, Consultor y Conferencista">
+  <meta property="og:description" content="Creador del Método VIVE™ y de la Integración Emocional Consciente™.">
   <meta property="og:image" content="imagenes/logo-vive-transparente.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <script>
@@ -30,11 +30,11 @@
           },
           colors: {
             brand: {
-              black: '#0B0B0C',
-              gold: '#D4AF37',
-              bronze: '#9C7A29',
-              bone: '#F5F1E8',
-              graphite: '#1C1C1E'
+              ink: '#15140F',
+              paper: '#FFFFFF',
+              bone: '#F6F3EC',
+              gold: '#AD8A2E',
+              bronze: '#8A6B22'
             }
           }
         }
@@ -44,29 +44,25 @@
 
   <style>
     :root {
-      --black: #0B0B0C;
-      --graphite: #1C1C1E;
-      --gold: #D4AF37;
-      --bronze: #9C7A29;
-      --bone: #F5F1E8;
-      --muted: rgba(245, 241, 232, .68);
-      --line: rgba(212, 175, 55, .22);
-      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      --ink: #15140F;
+      --ink-soft: rgba(21, 20, 15, .64);
+      --ink-faint: rgba(21, 20, 15, .42);
+      --paper: #FFFFFF;
+      --bone: #F6F3EC;
+      --gold: #AD8A2E;
+      --bronze: #8A6B22;
+      --line: rgba(21, 20, 15, .1);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      color: var(--bone);
-      background: var(--black);
+      color: var(--ink);
+      background: var(--paper);
       overflow-x: hidden;
-      letter-spacing: 0;
-      scrollbar-gutter: stable;
     }
     body.loading { overflow: hidden; }
-    body::selection { background: var(--gold); color: var(--black); }
-
-    .font-serif, .section-title, .h-title { letter-spacing: 0; }
+    body::selection { background: var(--gold); color: #fff; }
 
     #page-loader {
       position: fixed;
@@ -74,635 +70,184 @@
       z-index: 9999;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(circle at 50% 36%, rgba(212, 175, 55, .22), transparent 30rem),
-        linear-gradient(135deg, #050506 0%, #101011 58%, #090909 100%);
-      transition: opacity .65s ease, visibility .65s ease;
+      background: var(--paper);
+      transition: opacity .55s ease, visibility .55s ease;
     }
-    #page-loader.loader-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .loader-wrap {
-      display: grid;
-      place-items: center;
-      gap: 1rem;
-    }
-    .loader-scene {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      display: grid;
-      place-items: center;
-    }
-    .loader-logo {
-      width: 124px;
-      height: 124px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 22px rgba(212, 175, 55, .42));
-      animation: loaderPulse 2.6s ease-in-out infinite;
-    }
-    .loader-ring-a,
-    .loader-ring-b,
-    .loader-ring-c {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, .34);
-    }
-    .loader-ring-a { animation: spin 3.4s linear infinite; border-top-color: var(--gold); }
-    .loader-ring-b { inset: 18px; animation: spin 4.8s linear infinite reverse; border-right-color: var(--bronze); }
-    .loader-ring-c { inset: 36px; border-color: rgba(245, 241, 232, .12); }
-    .loader-label {
-      color: var(--bone);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    .loader-bar-wrap {
-      width: 260px;
-      height: 2px;
-      overflow: hidden;
-      background: rgba(245, 241, 232, .13);
-      border-radius: 999px;
-    }
-    .loader-bar {
-      width: 45%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      animation: loadBar 1.45s ease-in-out infinite;
-    }
+    #page-loader.loader-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-scene { position: relative; width: 108px; height: 108px; display: grid; place-items: center; }
+    .loader-logo { width: 66px; height: 66px; object-fit: contain; }
+    .loader-ring { position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--line); border-top-color: var(--gold); animation: spin 1.1s linear infinite; }
 
     .site-header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 60;
-      border-bottom: 1px solid rgba(212, 175, 55, .14);
-      background: rgba(11, 11, 12, .78);
-      backdrop-filter: blur(18px);
-      transition: background .3s ease, padding .3s ease;
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease, box-shadow .3s ease;
     }
-    .site-header.scrolled { background: rgba(11, 11, 12, .94); }
-    .brand-logo {
-      width: 74px;
-      height: 74px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 16px rgba(212, 175, 55, .28));
-    }
-    .nav-link {
-      color: rgba(245, 241, 232, .74);
-      transition: color .25s ease;
-      white-space: nowrap;
-    }
-    .nav-link:hover { color: var(--gold); }
-    .btn-gold,
-    .btn-ghost {
-      min-height: 48px;
+    .site-header.scrolled { border-color: var(--line); box-shadow: 0 8px 30px rgba(21, 20, 15, .05); }
+    .brand-logo { width: 44px; height: 44px; object-fit: contain; }
+    .nav-link { color: var(--ink-soft); transition: color .2s ease; }
+    .nav-link:hover { color: var(--ink); }
+
+    .btn-gold, .btn-ghost {
+      min-height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: .65rem;
-      border-radius: 8px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-    }
-    .btn-gold {
-      color: #070707;
-      background: linear-gradient(135deg, var(--gold), #FFE28A 48%, var(--bronze));
-      box-shadow: 0 18px 38px rgba(212, 175, 55, .22);
-    }
-    .btn-ghost {
-      color: var(--bone);
-      border: 1px solid rgba(245, 241, 232, .28);
-      background: rgba(245, 241, 232, .06);
-    }
-    .btn-gold:hover,
-    .btn-ghost:hover { transform: translateY(-2px); }
-    .btn-ghost:hover { border-color: rgba(212, 175, 55, .62); }
-
-    .hero-section {
-      min-height: 100vh;
-      position: relative;
-      display: grid;
-      align-items: center;
-      overflow: hidden;
-      padding: 8.7rem 1.5rem 4rem;
-      background: var(--black);
-    }
-    .hero-bg,
-    .parallax-bg {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      z-index: 0;
-    }
-    .hero-drop-bg {
-      position: absolute;
-      inset: -8%;
-      background:
-        linear-gradient(90deg, rgba(11, 11, 12, .92) 0%, rgba(11, 11, 12, .76) 44%, rgba(11, 11, 12, .3) 100%),
-        linear-gradient(0deg, rgba(11, 11, 12, .86), rgba(11, 11, 12, .18) 44%, rgba(11, 11, 12, .88)),
-        url('imagenes/conferencia-corporativa.webp') center / cover no-repeat;
-      opacity: .86;
-      transform: scale(1.04);
-      animation: heroDrift 26s ease-in-out infinite alternate;
-    }
-    #hero-canvas,
-    .particle-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: .72;
-    }
-    .hero-dots {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(212, 175, 55, .18) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(90deg, #000, transparent 75%);
-    }
-    .hero-ring {
-      position: absolute;
-      border: 1px solid rgba(212, 175, 55, .16);
+      gap: .6rem;
       border-radius: 999px;
-      pointer-events: none;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .01em;
+      transition: transform .22s ease, opacity .22s ease, border-color .22s ease;
     }
-    .ring-a { width: 42rem; height: 42rem; right: -12rem; top: 14%; }
-    .ring-b { width: 24rem; height: 24rem; right: 4rem; bottom: 8%; border-color: rgba(156, 122, 41, .18); }
-    .ring-c { width: 12rem; height: 12rem; left: 6%; bottom: 12%; border-color: rgba(245, 241, 232, .1); }
+    .btn-gold { color: #fff; background: var(--gold); padding: 0 1.5rem; }
+    .btn-gold:hover { transform: translateY(-2px); opacity: .92; }
+    .btn-ghost { color: var(--ink); border: 1px solid var(--line); padding: 0 1.5rem; }
+    .btn-ghost:hover { border-color: var(--ink-faint); transform: translateY(-2px); }
 
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .58fr);
-      gap: 3rem;
-      align-items: center;
-    }
-    .h-badge,
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
+    .eyebrow {
+      display: inline-block;
       color: var(--gold);
       font-size: .72rem;
-      font-weight: 900;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .16em;
     }
-    .h-badge {
-      padding: .62rem .9rem;
-      border: 1px solid rgba(212, 175, 55, .3);
-      border-radius: 999px;
-      background: rgba(11, 11, 12, .62);
-      backdrop-filter: blur(12px);
-      margin-bottom: 1.3rem;
-    }
-    .badge-live-dot {
-      width: .55rem;
-      height: .55rem;
-      border-radius: 999px;
-      background: var(--gold);
-      box-shadow: 0 0 0 7px rgba(212, 175, 55, .12);
+
+    .hero-section { padding: 9.5rem 1.5rem 5rem; }
+    .hero-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .78fr);
+      gap: 3.5rem;
+      align-items: center;
     }
     .h-title {
-      max-width: 850px;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3.2rem, 8vw, 7.85rem);
-      line-height: .88;
       font-weight: 800;
-      color: var(--bone);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1.04;
+      margin-top: .6rem;
     }
-    .h-title-accent,
-    .text-brand-coffee,
-    .gold-text {
-      color: var(--gold) !important;
+    .hero-role {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--ink-soft);
+      margin-top: .9rem;
     }
     .type-word {
       display: inline-block;
-      min-width: 9.2ch;
+      min-width: 7ch;
       color: var(--gold);
-      font-style: italic;
-      white-space: nowrap;
-      text-shadow: 0 0 28px rgba(212, 175, 55, .32);
+      font-weight: 700;
     }
     .type-word::after {
       content: "";
       display: inline-block;
       width: 2px;
-      height: .78em;
-      margin-left: .08em;
+      height: .85em;
+      margin-left: .1em;
       background: var(--gold);
       animation: blink 1s step-end infinite;
-      vertical-align: -.08em;
+      vertical-align: -.1em;
     }
-    .h-subtitle {
-      max-width: 680px;
-      color: rgba(245, 241, 232, .78);
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      line-height: 1.8;
-      margin-top: 1.5rem;
+    .hero-copy {
+      max-width: 46ch;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      margin-top: 1.3rem;
     }
-    .h-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .9rem;
-      margin-top: 2.1rem;
-    }
-    .cta-primary,
-    .cta-secondary {
-      min-width: 210px;
-      padding: 0 1.25rem;
-      position: relative;
+    .h-ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+    .hero-photo {
+      border-radius: 16px;
       overflow: hidden;
-    }
-    .cta-shine {
-      position: absolute;
-      inset: 0;
-      transform: translateX(-120%);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
-      animation: shine 3s ease-in-out infinite;
-    }
-    .h-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      max-width: 760px;
-      margin-top: 2.4rem;
-      padding-top: 1.4rem;
-      border-top: 1px solid rgba(212, 175, 55, .18);
-    }
-    .h-stat {
-      min-width: 0;
-    }
-    .stat-n {
-      display: block;
-      color: var(--bone);
-      font-size: clamp(1.8rem, 4vw, 2.9rem);
-      font-weight: 900;
-      line-height: 1;
-    }
-    .stat-lbl {
-      display: block;
-      color: rgba(245, 241, 232, .58);
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      margin-top: .4rem;
-    }
-    .hero-proof-card {
-      justify-self: end;
-      width: min(390px, 100%);
-      border: 1px solid rgba(212, 175, 55, .22);
-      border-radius: 8px;
-      background: rgba(28, 28, 30, .7);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-      transform-style: preserve-3d;
-    }
-    .hero-proof-card img {
-      width: 100%;
+      border: 1px solid var(--line);
       aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center top;
-      opacity: .92;
     }
-    .proof-meta {
-      padding: 1.2rem;
-      border-top: 1px solid rgba(212, 175, 55, .2);
-    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 
-    section { position: relative; overflow: hidden; }
-    .section-dark {
-      background:
-        radial-gradient(circle at 8% 20%, rgba(212, 175, 55, .12), transparent 22rem),
-        linear-gradient(180deg, #0B0B0C, #121213);
-    }
-    .section-bone {
-      background: var(--bone);
-      color: var(--black);
-    }
-    .section-graphite {
-      background: var(--graphite);
-      color: var(--bone);
-    }
+    section { position: relative; }
+    .section-bone { background: var(--bone); }
+    .section-pad { padding: 5.5rem 1.5rem; }
     .section-title {
       font-family: 'Playfair Display', serif;
       font-weight: 800;
-      font-size: clamp(2rem, 5vw, 4.2rem);
-      line-height: 1.02;
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.15;
+      margin-top: .5rem;
     }
-    .section-copy {
-      color: rgba(245, 241, 232, .68);
-      line-height: 1.85;
-    }
-    .section-bone .section-copy { color: rgba(11, 11, 12, .65); }
-    .gold-underline {
-      width: 86px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
+    .gold-rule { width: 48px; height: 2px; background: var(--gold); margin-top: 1.1rem; }
 
-    .number-card,
-    .service-card,
-    .contact-form-wrap,
-    .gallery-card {
-      border-radius: 8px !important;
-    }
-    .number-card,
-    .service-card,
-    .gallery-card {
-      border: 1px solid var(--line);
-      background: rgba(28, 28, 30, .78);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
-      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
-    }
-    .section-bone .service-card,
-    .section-bone .gallery-card {
-      background: rgba(255, 255, 255, .72);
-      border-color: rgba(156, 122, 41, .22);
-      color: var(--black);
-    }
-    .number-card:hover,
-    .service-card:hover,
-    .gallery-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(212, 175, 55, .58);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, .3);
-    }
-    .card-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 4.8rem;
-      line-height: .75;
-      font-weight: 800;
-      color: rgba(212, 175, 55, .22);
-    }
-    .service-card img,
-    .gallery-card img,
-    .fs-img-col img,
-    .contact-img-col img,
-    .benefits-photo-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 1s ease;
-    }
-    .service-card:hover img,
-    .gallery-card:hover img,
-    .fs-img-col:hover img,
-    .contact-img-col:hover img { transform: scale(1.055); }
-    .image-panel {
-      min-height: 340px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-    }
-    .image-panel::after,
-    .service-img::after,
-    .gallery-img::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent, rgba(11, 11, 12, .78));
-    }
-    .service-img,
-    .gallery-img {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 16 / 11;
-    }
-    .service-img img,
-    .gallery-img img { display: block; }
-    .img-caption {
-      position: absolute;
-      left: 1rem;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 2;
-      color: var(--bone);
-    }
-
-    .feature-split {
-      background:
-        linear-gradient(90deg, rgba(11, 11, 12, .86), rgba(11, 11, 12, .48)),
-        url('imagenes/taller-biblioteca.webp') center / cover fixed;
-      color: var(--bone);
-      padding: 6rem 0;
-    }
-    .fs-img-col,
-    .contact-img-col,
-    .benefits-photo-col {
-      min-height: 540px;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      position: relative;
-      background: var(--graphite);
-    }
-    .fs-img-badge,
-    .benefits-photo-badge {
-      position: absolute;
-      left: 1rem;
-      bottom: 1rem;
-      z-index: 3;
-      padding: .75rem 1rem;
-      border-radius: 8px;
-      color: var(--black);
-      font-weight: 900;
-      text-transform: uppercase;
-      font-size: .75rem;
-      background: linear-gradient(135deg, var(--gold), #ffe28a);
-    }
-    .fs-text-col {
-      border: 1px solid var(--line);
-      border-left: 0;
-      border-radius: 0 8px 8px 0;
-      background: rgba(11, 11, 12, .82);
-      backdrop-filter: blur(16px);
-      padding: clamp(2rem, 5vw, 4.5rem);
-    }
-    .fs-step {
+    .about-grid {
+      width: min(1080px, 100%);
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 86px 1fr;
-      gap: 1.25rem;
-      align-items: start;
-      padding: 1.1rem 0;
-      border-top: 1px solid rgba(212, 175, 55, .16);
-    }
-    .fs-step-n {
-      color: var(--gold);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-size: .8rem;
-    }
-    .fs-step-info strong { display: block; color: var(--bone); }
-    .fs-step-info p { color: rgba(245, 241, 232, .62); font-size: .9rem; margin-top: .25rem; line-height: 1.65; }
-
-    .contact-section {
-      background:
-        radial-gradient(circle at 82% 20%, rgba(212, 175, 55, .14), transparent 24rem),
-        var(--bone);
-      color: var(--black);
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, .88fr) minmax(360px, 1fr);
-      gap: 2rem;
-      align-items: stretch;
-    }
-    .contact-img-overlay {
-      position: absolute;
-      inset: auto 1rem 1rem 1rem;
-      z-index: 2;
-      color: var(--bone);
-      padding: 1.2rem;
-      border-radius: 8px;
-      background: rgba(11, 11, 12, .72);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, .22);
-    }
-    .contact-form-wrap {
-      background: rgba(255, 255, 255, .82);
-      border: 1px solid rgba(156, 122, 41, .24);
-      box-shadow: 0 26px 70px rgba(11, 11, 12, .14);
-    }
-    .contact-form input,
-    .contact-form select,
-    .contact-form textarea {
-      width: 100%;
-      border: 1px solid rgba(11, 11, 12, .14);
-      background: rgba(255, 255, 255, .88);
-      min-height: 50px;
-      border-radius: 8px;
-      padding: .92rem 1rem;
-      color: var(--black);
-      outline: none;
-      transition: border-color .22s ease, box-shadow .22s ease;
-    }
-    .contact-form textarea { min-height: 130px; resize: vertical; }
-    .contact-form input:focus,
-    .contact-form select:focus,
-    .contact-form textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(212, 175, 55, .16);
-    }
-    .map-placeholder {
-      min-height: 180px;
-      display: grid;
-      place-items: center;
-      border: 1px dashed rgba(156, 122, 41, .45);
-      border-radius: 8px;
-      background: rgba(11, 11, 12, .04);
-      color: rgba(11, 11, 12, .62);
-      text-align: center;
-      padding: 1rem;
-    }
-
-    .site-footer {
-      background: linear-gradient(180deg, #111112, #050505);
-      border-top: 1px solid rgba(212, 175, 55, .16);
-    }
-    .footer-logo { width: 108px; height: 108px; object-fit: contain; }
-    .whatsapp-fab {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 70;
-      display: flex;
+      grid-template-columns: minmax(0, .82fr) minmax(280px, 1fr);
+      gap: 3rem;
       align-items: center;
-      gap: .65rem;
     }
-    .wa-btn {
-      width: 58px;
-      height: 58px;
+    .about-photo { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-copy { color: var(--ink-soft); line-height: 1.85; margin-top: 1.2rem; }
+    .about-credits { margin-top: 1.6rem; display: grid; gap: .55rem; }
+    .about-credits li { display: flex; align-items: baseline; gap: .6rem; font-size: .92rem; color: var(--ink); }
+    .about-credits i { color: var(--gold); font-size: .7rem; }
+
+    .services-grid {
+      width: min(1080px, 100%);
+      margin: 3rem auto 0;
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .service-item { border: 1px solid var(--line); border-radius: 14px; padding: 2rem 1.6rem; background: var(--paper); transition: border-color .25s ease, transform .25s ease; }
+    .service-item:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .service-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 999px; background: var(--bone); color: var(--gold); font-size: 1rem; }
+    .service-item h3 { font-weight: 800; margin-top: 1.1rem; }
+    .service-item p { color: var(--ink-soft); font-size: .92rem; line-height: 1.65; margin-top: .5rem; }
+
+    .contact-block { width: min(640px, 100%); margin: 2rem auto 0; text-align: center; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.8rem; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 2.6rem 1.5rem; }
+    .footer-inner { width: min(1080px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .footer-brand { display: flex; align-items: center; gap: .75rem; }
+    .footer-logo { width: 34px; height: 34px; object-fit: contain; }
+    .footer-social { display: flex; gap: .75rem; }
+    .footer-social a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s ease, color .2s ease; }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    .whatsapp-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 70; }
+    .wa-btn {
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
       border-radius: 999px;
       background: #25D366;
       color: #fff;
-      font-size: 1.65rem;
-      box-shadow: 0 18px 48px rgba(37, 211, 102, .35);
-      transition: transform .25s ease;
+      font-size: 1.5rem;
+      box-shadow: 0 14px 34px rgba(37, 211, 102, .32);
+      transition: transform .22s ease;
     }
     .wa-btn:hover { transform: translateY(-3px) scale(1.03); }
-    .wa-label {
-      display: none;
-      color: var(--bone);
-      font-size: .78rem;
-      font-weight: 800;
-      padding: .55rem .75rem;
-      border-radius: 8px;
-      background: rgba(11, 11, 12, .82);
-      border: 1px solid rgba(212, 175, 55, .2);
-    }
 
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity .7s ease var(--d, 0ms), transform .7s ease var(--d, 0ms);
-    }
-    [data-reveal].is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms); }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes loaderPulse {
-      0%, 100% { transform: scale(.98); opacity: .86; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-    @keyframes loadBar {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(260%); }
-    }
-    @keyframes heroDrift {
-      from { transform: scale(1.045); }
-      to { transform: scale(1.075); }
-    }
     @keyframes blink { 50% { opacity: 0; } }
-    @keyframes shine {
-      0%, 35% { transform: translateX(-130%); }
-      70%, 100% { transform: translateX(130%); }
-    }
 
-    @media (min-width: 768px) {
-      .wa-label { display: inline-block; }
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid { grid-template-columns: 1fr; }
+      .hero-photo, .about-photo { max-width: 420px; margin: 0 auto; order: -1; }
+      .services-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 1024px) {
-      .hero-inner,
-      .contact-grid { grid-template-columns: 1fr; }
-      .hero-proof-card { justify-self: start; max-width: 520px; }
-      .fs-text-col { border-left: 1px solid var(--line); border-radius: 8px; }
-      .feature-split { background-attachment: scroll; }
-    }
-    @media (max-width: 767px) {
-      .site-header { position: sticky; padding: .7rem 1rem; }
-      .brand-logo { width: 64px; height: 64px; }
-      .hero-section { min-height: auto; padding: 4rem 1rem 3rem; }
-      .hero-inner { gap: 2rem; }
-      .h-title { font-size: clamp(3rem, 15vw, 4.6rem); }
-      .h-stats { grid-template-columns: 1fr; }
-      .h-ctas a { width: 100%; }
-      .hero-proof-card img { aspect-ratio: 16 / 11; }
-      .fs-step { grid-template-columns: 1fr; gap: .4rem; }
-      .fs-img-col,
-      .contact-img-col,
-      .benefits-photo-col { min-height: 360px; }
-      .contact-form-wrap { padding: 1.4rem; }
-      .whatsapp-fab { right: 1rem; bottom: 1rem; }
+    @media (max-width: 640px) {
+      .hero-section { padding: 7rem 1.25rem 3.5rem; }
+      .section-pad { padding: 4rem 1.25rem; }
     }
   </style>
 </head>
@@ -710,399 +255,158 @@
 <body class="loading font-sans">
 
   <div id="page-loader" aria-hidden="true" role="status">
-    <div class="loader-wrap">
-      <div class="loader-scene">
-        <div class="loader-ring-c"></div>
-        <div class="loader-ring-a"></div>
-        <div class="loader-ring-b"></div>
-        <img class="loader-logo" src="imagenes/logo-vive-transparente.png" alt="Método Vive">
-      </div>
-      <p class="loader-label">Cargando Método Vive</p>
-      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-scene">
+      <div class="loader-ring"></div>
+      <img class="loader-logo" src="imagenes/logo-vive-transparente.png" alt="Método VIVE">
     </div>
   </div>
 
-  <header class="site-header w-full px-4 md:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-      <a href="#hero-section" class="flex items-center gap-4" aria-label="Ir al inicio">
-        <img class="brand-logo" src="imagenes/logo-vive-transparente.png" alt="Logo Método Vive">
-        <div>
-          <p class="text-sm font-black uppercase tracking-widest text-brand-gold leading-none">Método Vive™</p>
-          <p class="text-[0.68rem] text-brand-bone/60 uppercase tracking-widest mt-1">Integración Emocional Consciente</p>
-        </div>
+  <header class="site-header w-full px-5 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3" aria-label="Ir al inicio">
+        <img class="brand-logo" src="imagenes/logo-vive-transparente.png" alt="Método VIVE">
+        <span class="font-serif font-bold text-base leading-none">Jesús Heredia</span>
       </a>
-
-      <nav class="flex flex-wrap items-center justify-center gap-4 md:gap-7 text-sm font-semibold" aria-label="Navegación principal">
-        <a href="#metodo" class="nav-link">Método</a>
-        <a href="#servicios" class="nav-link">Experiencias</a>
-        <a href="#proceso" class="nav-link">Proceso</a>
-        <a href="#galeria" class="nav-link">Galería</a>
-        <a href="#contacto" class="btn-gold px-5 text-xs">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-          WhatsApp
-        </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Navegación principal">
+        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
       </nav>
+      <a href="https://wa.me/529988416193?text=Hola%20Jes%C3%BAs%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn-gold text-xs">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        WhatsApp
+      </a>
     </div>
   </header>
 
-  <main>
-    <section class="hero-section" id="hero-section" aria-label="Inicio">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-drop-bg"></div>
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-dots"></div>
-      </div>
-      <div class="hero-ring ring-a" aria-hidden="true"></div>
-      <div class="hero-ring ring-b" aria-hidden="true"></div>
-      <div class="hero-ring ring-c" aria-hidden="true"></div>
-
+  <main id="top">
+    <section class="hero-section" aria-label="Inicio">
       <div class="hero-inner">
         <div>
-          <div class="h-badge" data-reveal style="--d:120ms">
-            <span class="badge-live-dot" aria-hidden="true"></span>
-            <i class="fa-solid fa-crown" aria-hidden="true"></i>
-            <span>Conferencias · Talleres · Libro</span>
-          </div>
-
-          <h1 class="h-title" data-reveal style="--d:260ms">
-            Integración<br>
-            Emocional <span class="type-word" data-words="Consciente,Viva,Humana"></span>
-          </h1>
-
-          <p class="h-subtitle" data-reveal style="--d:420ms">
-            Conferencias y talleres de Jesús Heredia sobre Integración Emocional Consciente para empresas, comunidades y grupos de lectura.
+          <span class="eyebrow" data-reveal>Método VIVE™ · Integración Emocional Consciente™</span>
+          <h1 class="h-title" data-reveal style="--d:100ms">Jesús Heredia</h1>
+          <p class="hero-role" data-reveal style="--d:180ms">
+            Soy <span class="type-word" data-words="Coach,Consultor,Conferencista"></span>
           </p>
-
-          <div class="h-ctas" data-reveal style="--d:580ms">
-            <a href="https://wa.me/529988416193?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20M%C3%A9todo%20Vive" target="_blank" rel="noopener noreferrer" class="cta-primary btn-gold">
-              <span class="cta-shine" aria-hidden="true"></span>
+          <p class="hero-copy" data-reveal style="--d:260ms">
+            Creador del Método VIVE™ y de la Integración Emocional Consciente™. Acompaño procesos de transformación personal y organizacional a través de coaching, consultoría y conferencias.
+          </p>
+          <div class="h-ctas" data-reveal style="--d:340ms">
+            <a href="https://wa.me/529988416193?text=Hola%20Jes%C3%BAs%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn-gold">
               <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              Solicitar información
+              Hablar con Jesús
             </a>
-            <a href="#servicios" class="cta-secondary btn-ghost">
-              Ver experiencias
-              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            <a href="https://linkedin.com/in/jesus-heredia-vive" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              LinkedIn
             </a>
-          </div>
-
-          <div class="h-stats" data-reveal style="--d:720ms">
-            <div class="h-stat">
-              <span class="stat-n">Jesús Heredia</span>
-              <span class="stat-lbl">Conferencista / Speaker</span>
-            </div>
-            <div class="h-stat">
-              <span class="stat-n">1</span>
-              <span class="stat-lbl">Libro publicado</span>
-            </div>
-            <div class="h-stat">
-              <span class="stat-n">3</span>
-              <span class="stat-lbl">Formatos de impacto</span>
-            </div>
           </div>
         </div>
 
-        <figure class="hero-proof-card" data-reveal style="--d:780ms">
-          <img src="imagenes/conferencia-corporativa.webp" alt="Jesús Heredia impartiendo una conferencia corporativa de Método Vive">
-          <figcaption class="proof-meta">
-            <p class="text-brand-gold text-xs uppercase tracking-widest font-black">Speaker corporativo</p>
-            <p class="text-brand-bone/80 text-sm mt-2 leading-relaxed">Charlas corporativas y experiencias formativas con enfoque emocional consciente.</p>
-          </figcaption>
+        <figure class="hero-photo" data-reveal style="--d:200ms">
+          <img src="imagenes/conferencia-corporativa.webp" alt="Jesús Heredia impartiendo una conferencia">
         </figure>
       </div>
     </section>
 
-    <section id="metodo" class="section-dark py-20 md:py-28" aria-label="Por qué elegir Método Vive">
-      <canvas class="particle-canvas" data-particles aria-hidden="true"></canvas>
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="text-center mb-16" data-reveal>
-          <span class="section-label">Método</span>
-          <h2 class="section-title mt-2">Lo esencial de <span class="gold-text italic">Método Vive™</span></h2>
-          <div class="gold-underline mx-auto mt-5"></div>
-          <p class="section-copy mt-5 max-w-2xl mx-auto">Una propuesta breve y clara: aprender a integrar lo emocional desde una mirada consciente, práctica y humana.</p>
+    <section id="sobre-mi" class="section-bone section-pad" aria-label="Sobre mí">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow" data-reveal>Sobre mí</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Un método propio para vivir con integración emocional</h2>
+          <p class="about-copy" data-reveal style="--d:160ms">
+            Soy coach, consultor y conferencista. Creé el Método VIVE™ y la Integración Emocional Consciente™ como una forma clara y humana de acompañar procesos de cambio, tanto en personas como en organizaciones.
+          </p>
+          <ul class="about-credits" data-reveal style="--d:220ms">
+            <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Autor del libro "Vivir También Se Aprende"</li>
+            <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Reconocimientos oficiales en Integración Emocional Consciente™</li>
+            <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Conferencias para empresas y talleres comunitarios</li>
+          </ul>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="number-card p-7" data-reveal>
-            <div class="card-number">01</div>
-            <h3 class="font-black uppercase tracking-wide mt-5">Identidad clara</h3>
-            <p class="text-brand-bone/60 text-sm leading-relaxed mt-3">Método Vive™ se centra en la Integración Emocional Consciente.</p>
-          </article>
-          <article class="number-card p-7" data-reveal style="--d:100ms">
-            <div class="card-number">02</div>
-            <h3 class="font-black uppercase tracking-wide mt-5">Speaker</h3>
-            <p class="text-brand-bone/60 text-sm leading-relaxed mt-3">Jesús Heredia imparte conferencias y charlas ante audiencias reales.</p>
-          </article>
-          <article class="number-card p-7" data-reveal style="--d:200ms">
-            <div class="card-number">03</div>
-            <h3 class="font-black uppercase tracking-wide mt-5">Libro publicado</h3>
-            <p class="text-brand-bone/60 text-sm leading-relaxed mt-3">"Vivir También Se Aprende" forma parte del universo del método.</p>
-          </article>
-          <article class="number-card p-7" data-reveal style="--d:300ms">
-            <div class="card-number">04</div>
-            <h3 class="font-black uppercase tracking-wide mt-5">Reconocimientos oficiales</h3>
-            <p class="text-brand-bone/60 text-sm leading-relaxed mt-3">Reconocimientos en Integración Emocional Consciente entregados en sesiones y talleres.</p>
-          </article>
-        </div>
+        <figure class="about-photo" data-reveal style="--d:140ms">
+          <img src="imagenes/reconocimientos-biblioteca.webp" alt="Jesús Heredia recibiendo un reconocimiento oficial">
+        </figure>
       </div>
     </section>
 
-    <section id="servicios" class="section-bone py-20 md:py-28" aria-label="Servicios de Método Vive">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-14" data-reveal>
-          <span class="section-label">Experiencias</span>
-          <h2 class="section-title mt-2">Formatos de <span class="gold-text italic">trabajo</span></h2>
-          <div class="gold-underline mx-auto mt-5"></div>
-          <p class="section-copy mt-5 max-w-2xl mx-auto">Tres líneas confirmadas para presentar Método Vive™ ante distintas audiencias.</p>
-        </div>
+    <section id="servicios" class="section-pad text-center" aria-label="Servicios">
+      <span class="eyebrow" data-reveal>Cómo puedo ayudarte</span>
+      <h2 class="section-title" data-reveal style="--d:80ms">Coach · Consultor · Conferencista</h2>
+      <div class="gold-rule mx-auto"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <article class="service-card overflow-hidden" data-reveal>
-            <div class="service-img">
-              <img src="imagenes/conferencia-corporativa.webp" alt="Conferencia corporativa de Jesús Heredia con Método Vive" loading="lazy">
-              <div class="img-caption">
-                <p class="text-xs uppercase tracking-widest text-brand-gold font-black">Conferencias corporativas</p>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="font-black uppercase tracking-wide">Keynotes empresariales</h3>
-              <p class="text-sm text-black/60 leading-relaxed mt-3">Charlas para público de negocios con enfoque en Integración Emocional Consciente.</p>
-            </div>
-          </article>
-
-          <article class="service-card overflow-hidden" data-reveal style="--d:100ms">
-            <div class="service-img">
-              <img src="imagenes/taller-biblioteca.webp" alt="Sesión comunitaria de Método Vive en biblioteca pública" loading="lazy">
-              <div class="img-caption">
-                <p class="text-xs uppercase tracking-widest text-brand-gold font-black">Charlas y talleres</p>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="font-black uppercase tracking-wide">Sesiones comunitarias</h3>
-              <p class="text-sm text-black/60 leading-relaxed mt-3">Talleres y conversaciones en bibliotecas públicas y grupos de lectura.</p>
-            </div>
-          </article>
-
-          <article class="service-card overflow-hidden" data-reveal style="--d:200ms">
-            <div class="service-img">
-              <img src="imagenes/reconocimientos-biblioteca.webp" alt="Entrega de reconocimientos oficiales de Método Vive en Integración Emocional Consciente" loading="lazy">
-              <div class="img-caption">
-                <p class="text-xs uppercase tracking-widest text-brand-gold font-black">Reconocimientos</p>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="font-black uppercase tracking-wide">Reconocimientos</h3>
-              <p class="text-sm text-black/60 leading-relaxed mt-3">Reconocimientos oficiales entregados dentro de charlas y talleres.</p>
-            </div>
-          </article>
-        </div>
+      <div class="services-grid">
+        <article class="service-item text-left" data-reveal>
+          <div class="service-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+          <h3>Coach</h3>
+          <p>Acompañamiento personal desde el Método VIVE™ para procesos de integración emocional consciente.</p>
+        </article>
+        <article class="service-item text-left" data-reveal style="--d:100ms">
+          <div class="service-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+          <h3>Consultor</h3>
+          <p>Integración Emocional Consciente™ aplicada a equipos y organizaciones.</p>
+        </article>
+        <article class="service-item text-left" data-reveal style="--d:200ms">
+          <div class="service-icon"><i class="fa-solid fa-microphone" aria-hidden="true"></i></div>
+          <h3>Conferencista</h3>
+          <p>Conferencias y charlas para empresas y comunidades sobre el Método VIVE™.</p>
+        </article>
       </div>
     </section>
 
-    <section id="proceso" class="feature-split" aria-label="Cómo funciona el proceso">
-      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch relative z-10">
-        <div class="fs-img-col" data-reveal>
-          <img src="imagenes/taller-biblioteca.webp" alt="Jesús Heredia dirigiendo una sesión de Método Vive en biblioteca pública" loading="lazy">
-          <div class="fs-img-badge">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            Taller real
-          </div>
+    <section id="contacto" class="section-bone section-pad text-center" aria-label="Contacto">
+      <span class="eyebrow" data-reveal>Contacto</span>
+      <h2 class="section-title" data-reveal style="--d:80ms">Conversemos</h2>
+      <div class="contact-block" data-reveal style="--d:160ms">
+        <p class="about-copy" style="margin: 0 auto;">Escríbeme por WhatsApp o conéctate conmigo en LinkedIn.</p>
+        <div class="contact-actions">
+          <a href="https://wa.me/529988416193?text=Hola%20Jes%C3%BAs%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn-gold">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            998 841 6193
+          </a>
+          <a href="https://linkedin.com/in/jesus-heredia-vive" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            LinkedIn
+          </a>
         </div>
-
-        <div class="fs-text-col" data-reveal style="--d:120ms">
-          <span class="section-label">Cómo funciona</span>
-          <h2 class="section-title mt-2 mb-5">Una ruta simple para tu <span class="gold-text italic">evento</span></h2>
-          <p class="section-copy mb-8">Tres pasos para definir si el formato adecuado es conferencia, taller o grupo de lectura.</p>
-
-          <div class="fs-steps">
-            <div class="fs-step">
-              <div class="fs-step-n">Paso 01</div>
-              <div class="fs-step-info">
-                <strong>Contacto directo</strong>
-                <p>Escribe por WhatsApp y comparte el tipo de audiencia.</p>
-              </div>
-            </div>
-            <div class="fs-step">
-              <div class="fs-step-n">Paso 02</div>
-              <div class="fs-step-info">
-                <strong>Alineación de formato</strong>
-                <p>Se elige el formato más adecuado: conferencia, taller o grupo de lectura.</p>
-              </div>
-            </div>
-            <div class="fs-step">
-              <div class="fs-step-n">Paso 03</div>
-              <div class="fs-step-info">
-                <strong>Experiencia en vivo</strong>
-                <p>Jesús Heredia imparte la experiencia con el enfoque de Método Vive™.</p>
-              </div>
-            </div>
-          </div>
-
-          <a href="#contacto" class="btn-gold px-6 mt-8">Agendar conversación <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="galeria" class="section-bone py-20 md:py-28" aria-label="Galería de trabajos reales">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-14" data-reveal>
-          <span class="section-label">Galería real</span>
-          <h2 class="section-title mt-2">Momentos documentados de <span class="gold-text italic">Método Vive™</span></h2>
-          <div class="gold-underline mx-auto mt-5"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <figure class="gallery-card overflow-hidden" data-reveal>
-            <div class="gallery-img">
-              <img src="imagenes/conferencia-corporativa.webp" alt="Charla corporativa de Jesús Heredia frente a público de negocios" loading="lazy">
-            </div>
-            <figcaption class="p-5">
-              <strong class="uppercase tracking-wide">Charla corporativa</strong>
-              <p class="text-sm text-black/60 mt-2">Jesús Heredia como speaker ante público de negocios.</p>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card overflow-hidden" data-reveal style="--d:100ms">
-            <div class="gallery-img">
-              <img src="imagenes/taller-biblioteca.webp" alt="Taller comunitario Método Vive en biblioteca pública" loading="lazy">
-            </div>
-            <figcaption class="p-5">
-              <strong class="uppercase tracking-wide">Sesión en biblioteca pública</strong>
-              <p class="text-sm text-black/60 mt-2">Grupo reunido para una conversación de aprendizaje emocional.</p>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card overflow-hidden" data-reveal style="--d:200ms">
-            <div class="gallery-img">
-              <img src="imagenes/reconocimientos-biblioteca.webp" alt="Reconocimientos oficiales entregados en charla de Método Vive" loading="lazy">
-            </div>
-            <figcaption class="p-5">
-              <strong class="uppercase tracking-wide">Reconocimientos oficiales</strong>
-              <p class="text-sm text-black/60 mt-2">Entrega de reconocimientos en Integración Emocional Consciente.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="contact-section py-20 md:py-28" aria-label="Contacto">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center mb-14" data-reveal>
-          <span class="section-label">Contacto</span>
-          <h2 class="section-title mt-2">Lleva <span class="gold-text italic">Método Vive™</span> a tu espacio</h2>
-          <div class="gold-underline mx-auto mt-5"></div>
-          <p class="section-copy mt-5 max-w-2xl mx-auto">Completa el formulario y se abrirá WhatsApp con un mensaje listo para enviar a Jesús Heredia.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-img-col" data-reveal>
-            <img src="imagenes/reconocimientos-biblioteca.webp" alt="Jesús Heredia con participantes y reconocimientos de Método Vive" loading="lazy">
-            <div class="contact-img-overlay">
-              <p class="text-brand-gold text-xs uppercase tracking-widest font-black">Datos confirmados</p>
-              <p class="mt-3 text-sm leading-relaxed">WhatsApp: 998 841 6193<br>LinkedIn: linkedin.com/in/jesus-heredia-vive</p>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap p-8 md:p-10" data-reveal style="--d:120ms">
-            <h3 class="text-xl font-black uppercase tracking-wide mb-2">Solicita información</h3>
-            <p class="text-sm text-black/55 mb-7">Inicia la conversación por los canales confirmados de Método Vive™: WhatsApp y LinkedIn.</p>
-
-            <form action="#" method="POST" class="contact-form space-y-4" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="nombre" class="sr-only">Nombre completo</label>
-                  <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required autocomplete="name">
-                </div>
-                <div>
-                  <label for="telefono" class="sr-only">Teléfono</label>
-                  <input type="tel" id="telefono" name="telefono" placeholder="Teléfono de contacto" required autocomplete="tel">
-                </div>
-              </div>
-              <div>
-                <label for="servicio" class="sr-only">Formato de interés</label>
-                <select id="servicio" name="servicio">
-                  <option value="" disabled selected>Formato de interés</option>
-                  <option value="Conferencia corporativa">Conferencia corporativa</option>
-                  <option value="Charla o taller comunitario">Charla o taller comunitario</option>
-                  <option value="Grupo de lectura">Grupo de lectura</option>
-                  <option value="Reconocimientos">Reconocimientos</option>
-                </select>
-              </div>
-              <div>
-                <label for="mensaje" class="sr-only">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente qué tipo de audiencia o evento tienes en mente..."></textarea>
-              </div>
-              <button type="submit" class="btn-gold w-full px-6">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Enviar por WhatsApp
-              </button>
-              <p class="text-xs text-black/45 text-center">Al enviar, WhatsApp se abrirá con tu mensaje prellenado.</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-10 section-dark border-y border-brand-gold/20" aria-label="Contacto WhatsApp directo">
-      <div class="max-w-4xl mx-auto px-6 text-center">
-        <p class="text-sm text-brand-bone/55 uppercase tracking-widest mb-3">¿Prefieres hablar directamente?</p>
-        <a href="https://wa.me/529988416193?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20M%C3%A9todo%20Vive" target="_blank" rel="noopener noreferrer" class="inline-flex flex-wrap items-center justify-center gap-3 text-xl md:text-2xl font-black text-brand-bone hover:text-brand-gold transition-colors">
-          <i class="fa-brands fa-whatsapp text-[#25D366] text-4xl" aria-hidden="true"></i>
-          998 841 6193
-        </a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer py-12 text-white" aria-label="Pie de página">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-[1.2fr_.8fr_.8fr] gap-10">
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="imagenes/logo-vive-transparente.png" alt="Método VIVE">
         <div>
-          <img class="footer-logo" src="imagenes/logo-vive-transparente.png" alt="Logo Método Vive">
-          <p class="text-xs font-black uppercase tracking-widest text-brand-gold mt-4">Método Vive™</p>
-          <p class="text-sm text-brand-bone/58 mt-3 max-w-sm">Integración Emocional Consciente para conferencias, talleres y experiencias de aprendizaje con Jesús Heredia.</p>
-        </div>
-        <nav aria-label="Links del footer">
-          <p class="text-xs uppercase tracking-widest text-brand-gold font-black mb-4">Navegación</p>
-          <div class="grid gap-2 text-sm text-brand-bone/60">
-            <a href="#metodo" class="hover:text-brand-gold transition-colors">Método</a>
-            <a href="#servicios" class="hover:text-brand-gold transition-colors">Experiencias</a>
-            <a href="#proceso" class="hover:text-brand-gold transition-colors">Proceso</a>
-            <a href="#galeria" class="hover:text-brand-gold transition-colors">Galería</a>
-          </div>
-        </nav>
-        <div>
-          <p class="text-xs uppercase tracking-widest text-brand-gold font-black mb-4">Contacto</p>
-          <div class="flex gap-3">
-            <a href="https://wa.me/529988416193?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20M%C3%A9todo%20Vive" target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="WhatsApp Método Vive"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-            <a href="https://linkedin.com/in/jesus-heredia-vive" target="_blank" rel="noopener noreferrer" class="wa-btn !bg-[#0A66C2]" aria-label="LinkedIn Jesús Heredia"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-          </div>
+          <p class="font-serif font-bold text-sm leading-none">Jesús Heredia</p>
+          <p class="text-xs text-brand-ink/45 mt-1">Método VIVE™</p>
         </div>
       </div>
-      <hr class="border-brand-gold/20 my-8">
-      <p class="text-xs text-brand-bone/42">&copy; 2026 Método Vive™ — Jesús Heredia. Todos los derechos reservados.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/529988416193" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a href="https://linkedin.com/in/jesus-heredia-vive" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+      <p class="text-xs text-brand-ink/40">&copy; 2026 Jesús Heredia — Método VIVE™</p>
     </div>
   </footer>
 
-  <div class="whatsapp-fab" role="complementary" aria-label="Chat por WhatsApp">
-    <span class="wa-label">Chatea con Jesús Heredia</span>
-    <a href="https://wa.me/529988416193?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20M%C3%A9todo%20Vive" target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="Abrir WhatsApp">
+  <div class="whatsapp-fab">
+    <a href="https://wa.me/529988416193?text=Hola%20Jes%C3%BAs%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="Abrir WhatsApp">
       <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
     </a>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = '529988416193';
-
     window.addEventListener('load', () => {
-      const minLoaderTime = 1850;
       const loader = document.getElementById('page-loader');
       setTimeout(() => {
         loader.classList.add('loader-hidden');
         document.body.classList.remove('loading');
-      }, minLoaderTime);
+      }, 900);
     });
 
     const header = document.querySelector('.site-header');
     window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 24);
+      header.classList.toggle('scrolled', window.scrollY > 16);
     }, { passive: true });
 
     const revealObserver = new IntersectionObserver((entries) => {
@@ -1130,81 +434,11 @@
           deleting = !deleting;
           if (!deleting) wordIndex = (wordIndex + 1) % words.length;
         }
-        const pause = !deleting && charIndex === word.length ? 1150 : 72;
-        setTimeout(type, deleting ? 44 : pause);
+        const pause = !deleting && charIndex === word.length ? 1200 : 75;
+        setTimeout(type, deleting ? 45 : pause);
       };
       type();
     }
-
-    function createParticles(canvas, density = 58) {
-      const ctx = canvas.getContext('2d');
-      let particles = [];
-      const resize = () => {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(1, rect.width * dpr);
-        canvas.height = Math.max(1, rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        particles = Array.from({ length: Math.min(density, Math.round(rect.width / 18)) }, () => ({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: Math.random() * 1.8 + .6,
-          vx: (Math.random() - .5) * .22,
-          vy: (Math.random() - .5) * .22,
-          a: Math.random() * .45 + .12
-        }));
-      };
-      const draw = () => {
-        const rect = canvas.getBoundingClientRect();
-        ctx.clearRect(0, 0, rect.width, rect.height);
-        particles.forEach((p, i) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > rect.width) p.vx *= -1;
-          if (p.y < 0 || p.y > rect.height) p.vy *= -1;
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(212, 175, 55, ${p.a})`;
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-          for (let j = i + 1; j < particles.length; j += 1) {
-            const q = particles[j];
-            const dist = Math.hypot(p.x - q.x, p.y - q.y);
-            if (dist < 96) {
-              ctx.strokeStyle = `rgba(212, 175, 55, ${.12 * (1 - dist / 96)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.stroke();
-            }
-          }
-        });
-        requestAnimationFrame(draw);
-      };
-      resize();
-      draw();
-      window.addEventListener('resize', resize);
-    }
-    document.querySelectorAll('#hero-canvas, [data-particles]').forEach((canvas, index) => createParticles(canvas, index === 0 ? 78 : 42));
-
-    document.querySelector('.contact-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const nombre = form.nombre.value.trim();
-      const telefono = form.telefono.value.trim();
-      const servicio = form.servicio.value || 'No especificado';
-      const mensaje = form.mensaje.value.trim();
-
-      const text = [
-        'Hola, quiero información sobre Método Vive.',
-        nombre ? `Nombre: ${nombre}` : '',
-        telefono ? `Teléfono: ${telefono}` : '',
-        `Formato de interés: ${servicio}`,
-        mensaje ? `Mensaje: ${mensaje}` : ''
-      ].filter(Boolean).join('\n');
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    });
   </script>
 </body>
 </html>
